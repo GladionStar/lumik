@@ -1,19 +1,487 @@
-<!doctype html>
-<html>
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<title>My static Space</title>
-		<link rel="stylesheet" href="style.css" />
-	</head>
-	<body>
-		<div class="card">
-			<h1>Welcome to your static Space!</h1>
-			<p>You can modify this app directly by editing <i>index.html</i> in the Files and versions tab.</p>
-			<p>
-				Also don't forget to check the
-				<a href="https://huggingface.co/docs/hub/spaces" target="_blank">Spaces documentation</a>.
-			</p>
-		</div>
-	</body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMIK Technologies</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/animejs/lib/anime.iife.min.js"></script>
+    <style>
+        .hero-gradient {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4eff8 100%);
+        }
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .solution-card {
+            transition: all 0.3s ease;
+        }
+        .solution-card:hover {
+            transform: scale(1.03);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-gray-800">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm fixed w-full z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <span class="text-xl font-bold text-blue-600">LUMIK</span>
+                    </div>
+                </div>
+                <div class="hidden md:ml-6 md:flex md:items-center md:space-x-8">
+                    <a href="#about" class="text-gray-900 hover:text-blue-600 px-3 py-2 text-sm font-medium">About</a>
+                    <a href="#solutions" class="text-gray-900 hover:text-blue-600 px-3 py-2 text-sm font-medium">Solutions</a>
+                    <a href="#values" class="text-gray-900 hover:text-blue-600 px-3 py-2 text-sm font-medium">Values</a>
+                    <a href="#startups" class="text-gray-900 hover:text-blue-600 px-3 py-2 text-sm font-medium">Startups</a>
+                    <a href="#contact" class="text-gray-900 hover:text-blue-600 px-3 py-2 text-sm font-medium">Contact</a>
+                </div>
+                <div class="-mr-2 flex items-center md:hidden">
+                    <button type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500">
+                        <i data-feather="menu"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero-gradient pt-32 pb-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:grid lg:grid-cols-2 lg:gap-8 items-center">
+                <div class="mb-12 lg:mb-0" data-aos="fade-right">
+                    <h1 class="text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl lg:text-6xl">
+                        Bridging Swiss excellence with global innovation
+                    </h1>
+                    <p class="mt-5 text-xl text-gray-600">
+                        Lumik SA empowers visionary entrepreneurs—uniting them with the right resources and partnerships for worldwide impact.
+                    </p>
+                    <div class="mt-8 flex space-x-4">
+                        <a href="#startups" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700">
+                            Join Our Program
+                        </a>
+                        <a href="#about" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-blue-700 bg-blue-100 hover:bg-blue-200">
+                            Explore Solutions
+                        </a>
+                    </div>
+                </div>
+                <div data-aos="fade-left">
+                    <img src="https://lumiksa.com/flow.png" alt="Cyclical flow" class="rounded-lg shadow-xl">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <div id="about" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:text-center">
+                <h2 class="text-base text-blue-600 font-semibold tracking-wide uppercase">About Us</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                    Our Brand Story
+                </p>
+                <p class="mt-4 max-w-2xl text-xl text-gray-500 lg:mx-auto">
+                    Lumik SA is a bridge of innovation built upon Switzerland's legacy of reliability, neutrality, and excellence.
+                </p>
+            </div>
+
+            <div class="mt-20">
+                <div class="grid grid-cols-1 gap-12 md:grid-cols-3">
+                    <div class="pt-6" data-aos="fade-up" data-aos-delay="100">
+                        <div class="flow-root bg-gray-50 rounded-lg px-6 pb-8 h-full">
+                            <div class="-mt-6">
+                                <div class="flex items-center justify-center h-12 w-12 rounded-md bg-blue-500 text-white">
+                                    <i data-feather="eye"></i>
+                                </div>
+                                <h3 class="mt-8 text-lg font-medium text-gray-900 tracking-tight">Vision</h3>
+                                <p class="mt-5 text-base text-gray-500">
+                                    To be a leader in discovering, developing, and bringing the best startups to the global economy—guided by principles of trust, sharing, and fairness.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-6" data-aos="fade-up" data-aos-delay="200">
+                        <div class="flow-root bg-gray-50 rounded-lg px-6 pb-8 h-full">
+                            <div class="-mt-6">
+                                <div class="flex items-center justify-center h-12 w-12 rounded-md bg-blue-500 text-white">
+                                    <i data-feather="target"></i>
+                                </div>
+                                <h3 class="mt-8 text-lg font-medium text-gray-900 tracking-tight">Mission</h3>
+                                <p class="mt-5 text-base text-gray-500">
+                                    We focus on international technology startups—contributing, investing, building partnerships, and taking active roles in management when needed.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-6" data-aos="fade-up" data-aos-delay="300">
+                        <div class="flow-root bg-gray-50 rounded-lg px-6 pb-8 h-full">
+                            <div class="-mt-6">
+                                <div class="flex items-center justify-center h-12 w-12 rounded-md bg-blue-500 text-white">
+                                    <i data-feather="award"></i>
+                                </div>
+                                <h3 class="mt-8 text-lg font-medium text-gray-900 tracking-tight">Swiss Excellence</h3>
+                                <p class="mt-5 text-base text-gray-500">
+                                    We bring Switzerland's discipline, transparency, and commitment to quality into the international technology ecosystem.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Values Section -->
+    <div id="values" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:text-center">
+                <h2 class="text-base text-blue-600 font-semibold tracking-wide uppercase">Our Values</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                    What We Stand For
+                </p>
+            </div>
+
+            <div class="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-5">
+                <div class="value-card bg-white p-6 rounded-lg shadow-md transition duration-300 ease-in-out" data-aos="zoom-in">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-md bg-blue-100 text-blue-600 mb-4">
+                        <i data-feather="shield"></i>
+                    </div>
+                    <h3 class="text-lg font-medium text-gray-900">Trust</h3>
+                </div>
+
+                <div class="value-card bg-white p-6 rounded-lg shadow-md transition duration-300 ease-in-out" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-md bg-blue-100 text-blue-600 mb-4">
+                        <i data-feather="users"></i>
+                    </div>
+                    <h3 class="text-lg font-medium text-gray-900">Sharing</h3>
+                </div>
+
+                <div class="value-card bg-white p-6 rounded-lg shadow-md transition duration-300 ease-in-out" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-md bg-blue-100 text-blue-600 mb-4">
+                        <i data-feather="scale"></i>
+                    </div>
+                    <h3 class="text-lg font-medium text-gray-900">Fairness</h3>
+                </div>
+
+                <div class="value-card bg-white p-6 rounded-lg shadow-md transition duration-300 ease-in-out" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-md bg-blue-100 text-blue-600 mb-4">
+                        <i data-feather="trending-up"></i>
+                    </div>
+                    <h3 class="text-lg font-medium text-gray-900">Value Creation</h3>
+                </div>
+
+                <div class="value-card bg-white p-6 rounded-lg shadow-md transition duration-300 ease-in-out" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-md bg-blue-100 text-blue-600 mb-4">
+                        <i data-feather="heart"></i>
+                    </div>
+                    <h3 class="text-lg font-medium text-gray-900">Ethics</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Solutions Section -->
+    <div id="solutions" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:text-center">
+                <h2 class="text-base text-blue-600 font-semibold tracking-wide uppercase">Solutions</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                    Our Technology Areas
+                </p>
+                <p class="mt-4 max-w-2xl text-xl text-gray-500 lg:mx-auto">
+                    We develop innovative solutions across multiple industries
+                </p>
+            </div>
+
+            <div class="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+                <div class="solution-card bg-gray-50 rounded-lg overflow-hidden shadow-md" data-aos="fade-up">
+                    <div class="p-6">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-md bg-blue-100 text-blue-600 mb-4">
+                            <i data-feather="activity"></i>
+                        </div>
+                        <h3 class="text-lg font-medium text-gray-900">Surgical Imaging Assistant</h3>
+                        <p class="mt-2 text-gray-600">
+                            Smart assistant with real-time imaging and analysis for surgical procedures.
+                        </p>
+                        <div class="mt-4">
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800">
+                                Medical Tech
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="solution-card bg-gray-50 rounded-lg overflow-hidden shadow-md" data-aos="fade-up" data-aos-delay="100">
+                    <div class="p-6">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-md bg-blue-100 text-blue-600 mb-4">
+                            <i data-feather="cpu"></i>
+                        </div>
+                        <h3 class="text-lg font-medium text-gray-900">AI-Powered Virtual Shepherd</h3>
+                        <p class="mt-2 text-gray-600">
+                            AI-powered solution for automated herd management and monitoring.
+                        </p>
+                        <div class="mt-4">
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-800">
+                                Agriculture
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="solution-card bg-gray-50 rounded-lg overflow-hidden shadow-md" data-aos="fade-up" data-aos-delay="200">
+                    <div class="p-6">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-md bg-blue-100 text-blue-600 mb-4">
+                            <i data-feather="shield"></i>
+                        </div>
+                        <h3 class="text-lg font-medium text-gray-900">AI-Powered Workplace Safety</h3>
+                        <p class="mt-2 text-gray-600">
+                            Monitoring and alert systems for proactive accident prevention.
+                        </p>
+                        <div class="mt-4">
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-yellow-100 text-yellow-800">
+                                Industrial
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="solution-card bg-gray-50 rounded-lg overflow-hidden shadow-md" data-aos="fade-up" data-aos-delay="300">
+                    <div class="p-6">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-md bg-blue-100 text-blue-600 mb-4">
+                            <i data-feather="headphones"></i>
+                        </div>
+                        <h3 class="text-lg font-medium text-gray-900">Hearing Protection & Earphones</h3>
+                        <p class="mt-2 text-gray-600">
+                            Protective and innovative earphone solutions with active noise cancellation.
+                        </p>
+                        <div class="mt-4">
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-purple-100 text-purple-800">
+                                Consumer
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="solution-card bg-gray-50 rounded-lg overflow-hidden shadow-md" data-aos="fade-up" data-aos-delay="400">
+                    <div class="p-6">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-md bg-blue-100 text-blue-600 mb-4">
+                            <i data-feather="plus"></i>
+                        </div>
+                        <h3 class="text-lg font-medium text-gray-900">Future Product/Project</h3>
+                        <p class="mt-2 text-gray-600">
+                            Exciting new product or project coming soon.
+                        </p>
+                        <div class="mt-4">
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-gray-100 text-gray-800">
+                                Coming Soon
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="solution-card bg-gray-50 rounded-lg overflow-hidden shadow-md" data-aos="fade-up" data-aos-delay="500">
+                    <div class="p-6">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-md bg-blue-100 text-blue-600 mb-4">
+                            <i data-feather="box"></i>
+                        </div>
+                        <h3 class="text-lg font-medium text-gray-900">Industrial Additive Manufacturing</h3>
+                        <p class="mt-2 text-gray-600">
+                            Metal 3D printing, prototyping, and mass production solutions.
+                        </p>
+                        <div class="mt-4">
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-red-100 text-red-800">
+                                Manufacturing
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Startups Section -->
+    <div id="startups" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:grid lg:grid-cols-2 lg:gap-8 items-center">
+                <div class="mb-12 lg:mb-0" data-aos="fade-right">
+                    <h2 class="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                        Start-up Applications
+                    </h2>
+                    <p class="mt-4 text-lg text-gray-600">
+                        Lumik's start-up program offers collaboration and growth opportunities for innovative ventures.
+                    </p>
+                    <div class="mt-8">
+                        <h3 class="text-lg font-medium text-gray-900">Eligibility Criteria</h3>
+                        <ul class="mt-4 space-y-3">
+                            <li class="flex items-start">
+                                <div class="flex-shrink-0 h-6 w-6 text-blue-500">
+                                    <i data-feather="check"></i>
+                                </div>
+                                <p class="ml-3 text-base text-gray-600">Have a technology-based business idea</p>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="flex-shrink-0 h-6 w-6 text-blue-500">
+                                    <i data-feather="check"></i>
+                                </div>
+                                <p class="ml-3 text-base text-gray-600">Individual or team applications</p>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="flex-shrink-0 h-6 w-6 text-blue-500">
+                                    <i data-feather="check"></i>
+                                </div>
+                                <p class="ml-3 text-base text-gray-600">Innovative and scalable solution</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-md" data-aos="fade-left">
+                    <h3 class="text-lg font-medium text-gray-900 mb-6">Application Form</h3>
+                    <form>
+                        <div class="mb-4">
+                            <label for="name" class="block text-sm font-medium text-gray-700">Full Name</label>
+                            <input type="text" id="name" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div class="mb-4">
+                            <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                            <input type="email" id="email" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div class="mb-4">
+                            <label for="project" class="block text-sm font-medium text-gray-700">Project Description</label>
+                            <textarea id="project" rows="3" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500"></textarea>
+                        </div>
+                        <div class="mb-4">
+                            <label for="support" class="block text-sm font-medium text-gray-700">Support Request</label>
+                            <textarea id="support" rows="2" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500"></textarea>
+                        </div>
+                        <div class="mt-6">
+                            <button type="submit" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                                Submit Application
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <div id="contact" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:text-center">
+                <h2 class="text-base text-blue-600 font-semibold tracking-wide uppercase">Contact</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                    Get In Touch
+                </p>
+            </div>
+
+            <div class="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md" data-aos="fade-up">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-md bg-blue-100 text-blue-600 mb-4">
+                        <i data-feather="mail"></i>
+                    </div>
+                    <h3 class="text-lg font-medium text-gray-900">Email</h3>
+                    <p class="mt-2 text-gray-600">
+                        info@lumiksa.com
+                    </p>
+                </div>
+
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-md bg-blue-100 text-blue-600 mb-4">
+                        <i data-feather="map-pin"></i>
+                    </div>
+                    <h3 class="text-lg font-medium text-gray-900">Location</h3>
+                    <p class="mt-2 text-gray-600">
+                        Switzerland
+                    </p>
+                </div>
+
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-md bg-blue-100 text-blue-600 mb-4">
+                        <i data-feather="globe"></i>
+                    </div>
+                    <h3 class="text-lg font-medium text-gray-900">Website</h3>
+                    <p class="mt-2 text-gray-600">
+                        lumiksa.com
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-400 tracking-wider uppercase">About</h3>
+                    <ul class="mt-4 space-y-4">
+                        <li><a href="#about" class="text-base text-gray-300 hover:text-white">Our Story</a></li>
+                        <li><a href="#values" class="text-base text-gray-300 hover:text-white">Values</a></li>
+                        <li><a href="#solutions" class="text-base text-gray-300 hover:text-white">Solutions</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-400 tracking-wider uppercase">For Startups</h3>
+                    <ul class="mt-4 space-y-4">
+                        <li><a href="#startups" class="text-base text-gray-300 hover:text-white">Program</a></li>
+                        <li><a href="#startups" class="text-base text-gray-300 hover:text-white">Apply</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-400 tracking-wider uppercase">Legal</h3>
+                    <ul class="mt-4 space-y-4">
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">Privacy</a></li>
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">Terms</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-400 tracking-wider uppercase">Connect</h3>
+                    <ul class="mt-4 space-y-4">
+                        <li><a href="#contact" class="text-base text-gray-300 hover:text-white">Contact</a></li>
+                        <li class="flex space-x-6">
+                            <a href="#" class="text-gray-400 hover:text-white">
+                                <i data-feather="twitter"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-white">
+                                <i data-feather="linkedin"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-8 border-t border-gray-700 pt-8 md:flex md:items-center md:justify-between">
+                <div class="flex space-x-6 md:order-2">
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <i data-feather="facebook"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <i data-feather="instagram"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <i data-feather="twitter"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <i data-feather="linkedin"></i>
+                    </a>
+                </div>
+                <p class="mt-8 text-base text-gray-400 md:mt-0 md:order-1">
+                    &copy; 2023 LUMIK Technologies. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>AOS.init();</script>
+    <script>const { animate } = anime;</script>
+    <script>feather.replace();</script>
+</body>
 </html>
